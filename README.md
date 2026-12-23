@@ -71,3 +71,7 @@ The automatic resolver shares one 75-second budget after source search, with the
 
 0.4.1 — 16 October 2026
 Autoplay rechecks pending readiness up to three times at two-second intervals, then advances within the existing three-candidate/75-second bounds. Selected pending magnets may remain in AllDebrid; no automatic deletion or all-results upload. Account/network failures and cancellation still stop. Flix reads an atomic timestamped URL-free report, ignores the legacy summary setting and distinguishes URL handoff from confirmed playback.
+
+### Quality and size preferences
+
+Choose Selected quality = 1080p and Quality filter = Exact to exclude lower, higher and unknown reported qualities. Source order = Smallest sorts known reported sizes ascending within each access group; Largest reverses that order. Unknown sizes stay last. AllDebrid checks the selected file against the same quality and size filters. Reported torrent/package sizes may differ from the selected episode file.
