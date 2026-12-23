@@ -74,4 +74,6 @@ Autoplay rechecks pending readiness up to three times at two-second intervals, t
 
 ### Quality and size preferences
 
-Choose Selected quality = 1080p and Quality filter = Exact to exclude lower, higher and unknown reported qualities. Source order = Smallest sorts known reported sizes ascending within each access group; Largest reverses that order. Unknown sizes stay last. AllDebrid checks the selected file against the same quality and size filters. Reported torrent/package sizes may differ from the selected episode file.
+Choose Selected quality = 1080p and Quality filter = Exact with lower-quality fallback enabled to prefer 1080p, then lower known qualities. Disable "Try lower qualities if preferred quality cannot play" for strict 1080p only. Higher and unknown qualities remain excluded. Source order = Smallest sorts known reported sizes ascending within each access group; Largest reverses that order. Unknown sizes stay last. AllDebrid checks the selected file against the same quality and size filters. Reported torrent/package sizes may differ from the selected episode file.
+
+Lower-quality fallback retains all size, connection, provider and account limits. Source-local failures permit another candidate; cancellation and account/service errors still stop. Flix limits attempts per quality and uses one 75-second resolution budget, with at most 30 candidates total.

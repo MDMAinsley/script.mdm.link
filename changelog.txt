@@ -1,3 +1,7 @@
+0.4.11
+- Optional lower-quality fallback preserves preferred quality and size order.
+- Enforce fallback quality bounds on both search results and resolved files.
+
 0.4.10
 - Exact quality filtering and smallest/largest source ordering without chapter preferences.
 - Enforce exact quality on the resolved AllDebrid file as well as search results.

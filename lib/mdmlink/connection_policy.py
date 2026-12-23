@@ -1,4 +1,5 @@
 """Device-local preferences using reported metadata, not a throughput probe."""
+from . import device_policy
 import math
 import re
 GIB=1024**3
@@ -92,6 +93,9 @@ def order(addon,rows):
             state,rate=assessment(addon,row)
             return paid,{'Fits estimate':2,'Unknown':1,'Above budget':0}.get(state,1),quality,-rate if rate is not None else 0
         return paid,quality
+    if device_policy.fallback_enabled(addon):
+        # Finish the preferred tier before lower qualities; retain size order within each tier.
+        return sorted(rows,key=lambda row: (device_policy.height(row) or 0,)+key(row),reverse=True)
     return sorted(rows,key=key,reverse=True)
 
 def select(addon,rows):return order(addon,[row for row in rows if allows(addon,row)])

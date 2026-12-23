@@ -20,9 +20,15 @@ def height(row):
     for token,number in ((r'\b8k\b',4320),(r'\b(?:4k|uhd)\b',2160),(r'\bfhd\b',1080),(r'\b(?:sd|cam)\b',480)):
         if re.search(token,text):found.append(number)
     return max(found) if found else None
+def fallback_enabled(addon):
+    return (CAPS[limit(addon)] is not None
+            and setting(addon,'device_quality_mode','Maximum')=='Exact'
+            and setting(addon,'device_quality_fallback','true')!='false')
+
 def allows(addon,row):
     maximum=CAPS[limit(addon)];reported=height(row)
     if maximum is not None and setting(addon,'device_quality_mode','Maximum')=='Exact':
+        if fallback_enabled(addon):return reported is not None and reported <= maximum
         return reported == maximum
     if reported is None:return setting(addon,'device_unknown_quality','Show')!='Hide'
     return maximum is None or reported<=maximum
