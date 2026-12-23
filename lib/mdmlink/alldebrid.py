@@ -184,7 +184,7 @@ class AllDebrid:
                 raise PlaybackError(str(error)) from None
             height = device_policy.height(row)
             if not device_policy.allows(addon, row):
-                reasons.add('unknown quality hidden' if height is None else 'maximum reported quality')
+                reasons.add('unknown quality hidden' if height is None else 'selected quality filter')
             size = connection_policy.size_gib(row)
             maximum = connection_policy.decimal(addon, 'device_max_size_gib', 10000)
             if maximum:

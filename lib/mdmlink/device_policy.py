@@ -22,6 +22,8 @@ def height(row):
     return max(found) if found else None
 def allows(addon,row):
     maximum=CAPS[limit(addon)];reported=height(row)
+    if maximum is not None and setting(addon,'device_quality_mode','Maximum')=='Exact':
+        return reported == maximum
     if reported is None:return setting(addon,'device_unknown_quality','Show')!='Hide'
     return maximum is None or reported<=maximum
 def filter_rows(addon,rows):return [row for row in rows if allows(addon,row)]
